@@ -16,9 +16,9 @@ TWILIO_PHONE_NUMBER = os.getenv("TWILIO_PHONE_NUMBER") # Номер, с кото
 # --- Настройки для Email ---
 EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp.gmail.com") # по умолчанию Gmail
 EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
-EMAIL_USERNAME = os.getenv("EMAIL_USERNAME") # ваш email
-EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD") # пароль приложения (для Gmail)
-EMAIL_FROM = os.getenv("EMAIL_FROM") # от кого отправляется письмо (обычно совпадает с EMAIL_USERNAME)
+EMAIL_USERNAME = os.getenv("EMAIL_USERNAME") 
+EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD")
+EMAIL_FROM = os.getenv("EMAIL_FROM") 
 
 # --- Путь к файлу инструкции ---
-INSTRUCTION_FILE_PATH = os.getenv("INSTRUCTION_FILE_PATH") # e.g., "instructions.docx"
+INSTRUCTION_FILE_PATH = os.getenv("INSTRUCTION_FILE_PATH") 

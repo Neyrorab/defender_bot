@@ -9,7 +9,6 @@ class AuthStorage:
     def init_db(self):
         conn = sqlite3.connect(self.db_file)
         cursor = conn.cursor()
-        # Убираем phone из таблицы, так как он не используется для проверки
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS users (
                 user_id INTEGER PRIMARY KEY,
@@ -22,7 +21,7 @@ class AuthStorage:
         conn.commit()
         conn.close()
 
-    def add_user_to_db(self, user_id, first_name, last_name, email): # Убран phone
+    def add_user_to_db(self, user_id, first_name, last_name, email): 
         """Только администратор (вручную) добавляет записи в базу. Бот не регистрирует."""
         conn = sqlite3.connect(self.db_file)
         cursor = conn.cursor()
@@ -51,14 +50,8 @@ class AuthStorage:
     def is_authorized(self, user_id):
         user_data = self.get_user(user_id)
         return user_data is not None
-
-    # def get_phone_or_email(self, user_id): # Убрано, так как телефон не используется
-    #     user_data = self.get_user(user_id)
-    #     if user_data:
-    #         return user_data["phone"], user_data["email"]
-    #     return None, None
-
-    def get_email(self, user_id): # Новый метод для получения только email
+    
+    def get_email(self, user_id): 
         """Получить email для верификации."""
         user_data = self.get_user(user_id)
         if user_data:
@@ -78,8 +71,6 @@ class AuthStorage:
         """Поиск пользователей по first_name, last_name или user_id."""
         conn = sqlite3.connect(self.db_file)
         cursor = conn.cursor()
-        # Используем LOWER для нечувствительности к регистру
-        # Ищем по first_name ИЛИ last_name ИЛИ user_id (как текст)
         search_query = f"%{query}%"
         cursor.execute("""
             SELECT user_id, first_name, last_name
@@ -90,5 +81,5 @@ class AuthStorage:
         conn.close()
         return [{"user_id": r[0], "first_name": r[1], "last_name": r[2]} for r in results]
 
-    def get_user_by_id(self, user_id): # Универсальный метод
+    def get_user_by_id(self, user_id): 
         return self.get_user(user_id)
